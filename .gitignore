@@ -1,0 +1,19 @@
+# Ambiente virtual do Python
+.venv/
+
+# Configurações locais e segredos (use os arquivos .example como modelo)
+.env
+.mcp.json
+
+# Arquivos gerados pelo Python e pelo pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

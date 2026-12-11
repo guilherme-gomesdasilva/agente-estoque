@@ -1,0 +1,5 @@
+# Dependências para DESENVOLVER e TESTAR (não vão para produção).
+# Instala também tudo o que o projeto usa para rodar (requirements.txt).
+-r requirements.txt
+
+pytest==9.2.0              # roda os testes

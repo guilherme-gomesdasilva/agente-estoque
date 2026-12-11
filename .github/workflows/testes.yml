@@ -1,0 +1,38 @@
+# Integração contínua (CI): a cada push e pull request, o GitHub roda os
+# testes. Se algum falhar, o commit fica marcado com um X vermelho.
+# Os testes nunca acessam a rede nem um modelo de verdade, então o CI não
+# precisa de segredos nem de Ollama.
+
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+# Só leitura: o fluxo não precisa alterar nada no repositório.
+permissions:
+  contents: read
+
+# Um push novo no mesmo branch cancela a rodada anterior, que ficou velha.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+          cache: pip # guarda os pacotes baixados entre uma rodada e outra
+
+      - name: Instalar dependências
+        run: pip install -r requirements-dev.txt
+
+      - name: Rodar os testes
+        run: pytest -v
